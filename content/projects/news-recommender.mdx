@@ -1,0 +1,25 @@
+---
+title: News Recommender
+summary: Graph neural networks linking readers, articles and categories.
+order: 2
+visual: news
+category: Machine learning
+stack: [Python, PyTorch Geometric, Sentence Transformers, GCN, GAT, GraphSAGE]
+repo: https://github.com/default741/new-recommendation-system
+---
+
+## The problem
+
+News goes stale quickly, and most readers click on very little. Classic collaborative filtering struggles with both: there is not enough history for a new article or a quiet reader.
+
+## The approach
+
+The system treats news as a graph. Readers, articles and categories are different kinds of node, and clicks connect them.
+
+- Raw click logs and article text are turned into a heterogeneous graph.
+- Sentence Transformers give each article a meaning-based starting point, so a brand new story is not a blank.
+- Four-layer GCN, GAT and GraphSAGE models pass information between neighbours, then predict which reader and article pairs are likely to connect.
+
+## The result
+
+A complete pipeline from click logs to ranked articles, with three graph architectures compared against popularity and content-based baselines.

@@ -1,0 +1,31 @@
+books:
+  - { title: Atomic Habits, author: James Clear }
+  - { title: The Subtle Art..., author: Mark Manson }
+  - { title: Ego Is the Enemy, author: Ryan Holiday }
+  - { title: A Song of Ice and Fire, author: George R. R. Martin }
+  - { title: The Alchemist, author: Paulo Coelho }
+  - { title: "The Devil’s Prayer", author: Luke Gracias }
+  - { title: No Shadow Without Light, author: Luke Gracias }
+featuredGame:
+  name: Clash of Clans
+  note: Town Hall 18, maxed account
+games:
+  - { name: "Marvel’s Spider-Man", genre: Action }
+  - { name: "Assassin’s Creed Valhalla", genre: RPG }
+  - { name: Resident Evil series, genre: Horror }
+  - { name: "GTA: San Andreas", genre: Open world }
+  - { name: Tekken, genre: Fighting }
+  - { name: "Dragon Ball Z: Kakarot", genre: Action RPG }
+  - { name: The Witcher 3, genre: RPG }
+  - { name: Mortal Kombat, genre: Fighting }
+channels:
+  - { name: Think School, note: Business case studies and geopolitics }
+  - { name: LEMMiNO, note: Documentaries and mysteries }
+  - { name: Computerphile, note: Computer science in depth }
+  - { name: James Veitch, note: "Comedy, spam emails and rubber ducks" }
+  - { name: Corey Schafer, note: Python tutorials }
+  - { name: ArjanCodes, note: Software design and architecture }
+  - { name: Kyle Hill, note: Science and nuclear physics }
+  - { name: PBS Space Time, note: Astrophysics and quantum mechanics }
+  - { name: Vsauce, note: Scientific curiosities and philosophy }
+  - { name: Dude Perfect, note: Trick shots }

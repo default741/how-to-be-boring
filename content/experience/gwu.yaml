@@ -1,0 +1,15 @@
+title: Research and Teaching Assistant
+company: The George Washington University
+place: Washington, DC
+end: 2025-09
+summary: Built an adaptive learning platform and benchmarked quantum optimisation algorithms.
+highlights:
+  - Built an adaptive learning platform with FastAPI, Next.js and real-time analytics. Exam performance improved by 20%.
+  - Developed and benchmarked quantum optimisation work in Qiskit, including QAOA, Grover’s search and graph problems.
+  - Mentored students in algorithms and software engineering, and designed labs and review sessions.
+skills: [FastAPI, Next.js, Qiskit, Quantum optimisation, Teaching, Algorithms]
+circuit:
+  label: GWU research
+  wires: [quantum]
+  parallel: true
+  kind: study

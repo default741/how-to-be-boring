@@ -1,0 +1,17 @@
+title: Senior Machine Learning Engineer
+company: Thoucentric
+note: A Xoriant company
+place: Bengaluru, India
+start: 2020-01
+end: 2023-08
+summary: Delivered defect detection, forecasting and internal ML tooling for manufacturing teams.
+highlights:
+  - Built defect detection and a thermodynamics-informed recommendation system for automotive manufacturing.
+  - Built forecasting and engine-fault pipelines on GCP and Azure with Databricks, PySpark, FastAPI and Docker.
+  - Led the design and rollout of ThouHub, an internal platform that gave teams one place to reach their ML tools.
+  - Mentored junior engineers and turned model output into dashboards that engineers and business teams used.
+skills: [Python, PySpark, Databricks, GCP, Azure, Docker, FastAPI, Django]
+circuit:
+  label: Thoucentric
+  wires: [systems, learning]
+  span: 2

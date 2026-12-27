@@ -1,0 +1,14 @@
+title: Machine Learning Engineer Intern
+company: ScriptChain Health
+place: Arlington, VA (remote)
+start: 2025-10
+end: 2026-03
+summary: Rebuilt pipelines for multimodal healthcare data and put models behind production APIs.
+highlights:
+  - Rebuilt ML pipelines over more than 400 GB of multimodal healthcare data, cutting runtime from over six hours to minutes.
+  - Built GATE-based models across vitals, labs and practitioner data, and connected them to backend workflows.
+  - Built FastAPI services with FHIR integrations, OAuth, role-based access control, automated tests and CI.
+skills: [Python, PyTorch, FastAPI, FHIR, OAuth, Healthcare AI]
+circuit:
+  label: ScriptChain
+  wires: [systems, learning]

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://default741.github.io/how-to-be-boring/sitemap.xml

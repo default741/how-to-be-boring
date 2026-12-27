@@ -1,0 +1,57 @@
+# The story on the home page, oldest chapter first.
+# "gates" names the circuit entries a chapter covers: a file in content/experience, or a file in
+# content/education followed by "-degree". Leave it out for a chapter that comes before the circuit.
+heading: How I got here
+chapters:
+  - id: first-lines
+    when: School
+    title: It started with a web page
+    text:
+      - I met programming in eighth grade, through HTML and CSS. I typed a few lines and the computer did what I wanted. That was enough to hook me.
+      - In high school I worked closer to the machine. I built a calculator in VBA, then a palindrome checker in assembly language for the 8085 microprocessor.
+  - id: security
+    when: 2016 to 2020
+    title: A security degree with a detour
+    gates: [niit-degree]
+    text:
+      - At NIIT University I studied computer science and specialised in cybersecurity. I built projects, entered coding competitions and picked up the basics of data science along the way.
+      - The detour became my career. The security training waited a few years, and it comes back later in this story.
+  - id: first-job
+    when: 2020 to 2023
+    title: From intern to running the project
+    gates: [thoucentric]
+    text:
+      - My final semester called for an internship, and mine was at Thoucentric in Bengaluru. I followed a project the whole way, from collecting the data to running the models in a client’s environment.
+      - After that first project I was promoted, and I managed the next one myself, including the parts that were not technical. The work grew to defect detection for automotive manufacturing, forecasting, and ThouHub, one place where teams could reach their ML tools.
+    quote: "...you have been the person to reach out to!"
+    quoteFrom: Atlas Award, Thoucentric, 2021
+    links:
+      - { label: See the awards, href: /awards }
+  - id: back-to-school
+    when: 2023 to 2025
+    title: Back to university, to go deeper
+    gates: [gwu-degree, gwu]
+    text:
+      - I had worked in data science since my career began, and I wanted to understand more of what sat underneath it. So I left for a master’s at The George Washington University.
+      - Quantum computing joined machine learning there. I benchmarked QAOA and Grover’s search in Qiskit, and was a guest lecturer for the introductory quantum course. I also mentored students and built an adaptive learning platform. Exam performance improved by 20%.
+    links:
+      - { label: Read my introduction to qubits, href: "https://medium.com/@abdemanaaf.ghadiali.1998/demystifying-the-quantum-part-1-a-dive-into-qubits-and-beyond-79eba5e239a6" }
+  - id: healthcare
+    when: 2025 to 2026
+    title: Six hours, down to minutes
+    gates: [scriptchain]
+    text:
+      - At ScriptChain Health the raw material was more than 400 GB of vitals, lab results and practitioner data. One run of the pipeline took over six hours. I rebuilt it and cut that to minutes.
+      - Then I built what surrounds a model in real use, with services that speak the healthcare standard FHIR, control who can see what, and come with automated tests.
+  - id: zyncora
+    when: "2026"
+    title: Starting something of my own
+    gates: [zyncora]
+    text:
+      - I founded Zyncora and built a job application platform run by nine specialised agents. Some of them write. Others check the writing against the person’s real profile, because a language model left alone will invent experience.
+      - This is where the security training came back. The platform defends against prompt injection, rotates its tokens and has its own security test suite.
+    links:
+      - { label: See what else I have built, href: /projects }
+ending:
+  title: The wires keep going
+  text: I care about what happens after the prototype. If you do too, I would like to hear what you are working on.

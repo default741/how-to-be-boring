@@ -1,0 +1,12 @@
+degree: Bachelor of Technology in Computer Science and Engineering
+institution: NIIT University
+place: Neemrana, India
+start: 2016-08
+end: 2020-05
+summary: Built a foundation in software engineering, algorithms and systems, with an early focus on security.
+gpa: 7.7 / 10.0
+focus: Network and cybersecurity
+coursework: [Cybersecurity, Algorithms, Data Structures, Software Engineering]
+circuit:
+  label: BTech, NIIT
+  wires: [systems]

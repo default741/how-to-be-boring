@@ -1,40 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# How to be boring
 
-## Getting Started
+The portfolio and blog of Abde Manaaf Ghadiali, at <https://default741.github.io/how-to-be-boring/>.
+It is a static Next.js site on GitHub Pages: no server, no database, no trackers.
 
-First, run the development server:
+## Run it
+
+You need Node 22.18 or later.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev        # http://localhost:3000/how-to-be-boring, drafts included
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To see exactly what visitors get:
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+```bash
+npm run build      # checks content, builds, adds the security policy, checks the result
+npm run preview    # http://localhost:4173/how-to-be-boring/
+```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## Change the content
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+Everything you read on the site comes from `content/`. You add an entry by adding a file, never by editing a component. A missing field, a bad date or a broken link stops the build and names the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| To add | Create | Copy from |
+| :-- | :-- | :-- |
+| A job | `content/experience/<name>.yaml` | `zyncora.yaml` |
+| A degree | `content/education/<name>.yaml` | `gwu.yaml` |
+| A project | `content/projects/<address>.mdx` | `monday-kernel.mdx` |
+| An award or certificate | `content/awards/<name>.yaml` | `atlas-award.yaml`, `pytorch.yaml` |
+| A blog post | `content/posts/<address>.mdx` | `formatting-guide.mdx` |
+| An article on another site | `content/articles/<name>.yaml` | `quantum.yaml` |
 
-## Learn More
+The chapters on the home page are in `content/story.yaml`. Each one lists the circuit gates it covers. Name, links, email and headline are in `content/site.yaml`. Skills, hobbies and forwarding addresses have a file each.
 
-To learn more about Next.js, take a look at the following resources:
+- **File names** use lower case words joined by hyphens. For projects and posts, the name is the address.
+- **Your current job** starts in `content/experience/current-role.yaml`. Fill it in and set `draft: false`. Leave out `end` for a job you still hold.
+- **The circuit** on the home page is drawn from the `circuit` part of jobs and degrees: which wires a gate sits on, how wide it is, and whether it shares a column with the one before (`parallel`).
+- **Project art** is chosen with `visual`. Leave it out and the site draws a small circuit from the project's address.
+- **Images** go in `public/images`. Shrink them first, to about 1,200 pixels wide.
+- **`todo`** can be added to any file. `npm run check:content` lists these notes, and they are never shown on the site.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+### Publish a post
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Copy `content/posts/formatting-guide.mdx` and rename it. It shows every formatting feature.
+2. Edit the title, description, date and tags. Write below the second `---`.
+3. Read it with `npm run dev`.
+4. Remove `draft: true` and commit.
 
-## Deploy on Vercel
+Tag pages, reading time, the RSS feed and the sitemap update themselves. MDX files can run code while the site is built, so only publish files you trust.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Update the résumé
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+The PDF is printed from the site, so the two always agree.
+
+```bash
+npx playwright install chromium   # once
+npm run build && npm run resume
+```
+
+Read `public/AbdeManaaf_Resume.pdf` before you commit it.
+
+## Change the design
+
+Colours, type sizes and spacing are tokens at the top of `src/app/globals.css`, with the light and dark value side by side. Do not use inline styles: the security policy blocks them, and the build fails if it finds one.
+
+## Test it
+
+```bash
+npm run typecheck && npm run lint
+npx playwright install             # once
+npm run build && npm test          # Chromium, Firefox and WebKit
+npm run lighthouse                 # writes reports/lighthouse.md
+```
+
+`npm run build:drafts` builds with drafts, so the tests can cover a blog post before one is published. (On Windows, use Git Bash for this one.) If you edit `src/lib/mdx/rehype-code.mjs`, delete `.next` before building.
+
+## Deploy
+
+Merging to `master` runs every check and then deploys. Nothing deploys if a check fails. In the repository settings, **Pages > Source** must be **GitHub Actions**. To undo a release, revert its commit on `master`.
+
+See [SECURITY.md](SECURITY.md) for how the site is protected and what to turn on in your GitHub account. `docs/` holds private source material and is ignored by Git. Keep it that way.

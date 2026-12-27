@@ -1,0 +1,23 @@
+---
+title: Spoken Language Detection
+summary: Identifies the language being spoken, trained on more than 300,000 audio samples.
+order: 4
+visual: audio
+category: Machine learning
+stack: [Python, PyTorch, TensorFlow, Librosa, Audio transformers]
+repo: https://github.com/default741/speak-sense
+---
+
+## The problem
+
+Before speech can be transcribed or translated, something has to work out which language it is, despite accents, background noise and very different recordings.
+
+## The approach
+
+- Used Librosa to turn raw audio into features such as MFCCs, pitch, energy and spectral shape.
+- Trained convolutional networks, dense networks and audio transformers on the same data.
+- Ran ablation studies to see which acoustic cues each model depends on.
+
+## The result
+
+98 to 99% classification accuracy across the languages and accents in the dataset, in a codebase where the preprocessing and the model can be swapped separately.

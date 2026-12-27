@@ -1,0 +1,46 @@
+# "wire" picks the drawing and colour. An item is lit up for every job and project that lists the same
+# word under "skills" or "stack". Use "also" when a job or project calls it something else.
+- title: Applied ML and generative AI
+  wire: agents
+  items:
+    - Python
+    - PyTorch
+    - TensorFlow
+    - { name: Transformers, also: [Sentence Transformers, Audio transformers, RoBERTa] }
+    - GraphRAG
+    - Multi-agent systems
+    - Whisper
+    - { name: LLM fine-tuning, also: [Llama] }
+- title: Systems and product engineering
+  wire: systems
+  items:
+    - FastAPI
+    - Next.js
+    - TypeScript
+    - Rust
+    - { name: "C# and .NET", also: ["C#"] }
+    - gRPC and REST
+    - { name: OAuth and JWT, also: [OAuth] }
+    - Event-driven systems
+- title: Cloud, data and MLOps
+  wire: learning
+  items:
+    - Databricks
+    - PySpark
+    - Snowflake
+    - Docker
+    - Kubernetes
+    - { name: "GCP, Azure and AWS", also: [GCP, Azure] }
+    - CI/CD
+    - Redis
+    - Neo4j
+    - ChromaDB
+- title: Quantum computing
+  wire: quantum
+  items:
+    - Qiskit
+    - { name: QAOA, also: [Quantum optimisation] }
+    - { name: Grover’s algorithm, also: [Quantum optimisation] }
+    - Quantum RAM
+    - Error correction
+    - Benchmarking

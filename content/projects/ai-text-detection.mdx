@@ -1,0 +1,23 @@
+---
+title: AI Text Detection
+summary: RoBERTa, Llama and Gemma fine-tuned on more than 1.2 million texts.
+order: 3
+visual: text
+category: Machine learning
+stack: [Python, PyTorch, Transformers, RoBERTa, Llama, Gemma]
+repo: https://github.com/default741/ai-text-detection
+---
+
+## The problem
+
+Text written by a model can look much like text written by a person. Telling them apart by eye does not scale.
+
+## The approach
+
+- Built a pipeline to clean and tokenise more than 1.2 million texts.
+- Explored the language itself first, looking at sentence structure, repetition and stop-word use, to see which signals separate the two groups.
+- Fine-tuned RoBERTa, Llama and Gemma, then used cross-validation and confusion matrices to see where each one fails.
+
+## The result
+
+98% accuracy on held-out test sets. The exploration work also gives a readable explanation of how the two kinds of writing differ in style, which a score alone does not.
