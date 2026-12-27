@@ -34,7 +34,10 @@ jobs:
       - run: npm run lint
       - run: npx playwright install --with-deps chromium firefox webkit
       - name: Test the blog with drafts
-        run: npm run build:drafts && npx playwright test -g "post shows|no accessibility|fits every width: .*formatting-guide"
+        # A block, because YAML would read the colon in the pattern as a new key.
+        run: |
+          npm run build:drafts
+          npx playwright test -g "post shows|no accessibility|fits every width: .*formatting-guide"
       - name: Build the public site
         run: rm -rf .next out && npm run build
       - run: npm test
