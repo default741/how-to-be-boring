@@ -1,0 +1,21 @@
+name: Abde Manaaf Ghadiali
+role: Machine Learning Engineer
+description: Machine learning engineer working across applied AI, recommendation systems and quantum computing research.
+headline: From HTML in eighth grade to quantum circuits and AI agents.
+intro: I am Abde Manaaf Ghadiali, a machine learning engineer. My path ran through cybersecurity, manufacturing, a quantum computing classroom and a company of my own.
+statement: "I care about what happens after the prototype: evaluation, iteration speed, maintainability and whether the thing actually helps."
+siteUrl: https://default741.github.io
+basePath: /how-to-be-boring
+email: abdemanaaf.ghadiali.1998@gmail.com
+links:
+  github: https://github.com/default741
+  linkedin: https://www.linkedin.com/in/abde-manaaf-ghadiali/
+  medium: https://medium.com/@abdemanaaf.ghadiali.1998/
+resume: /AbdeManaaf_Resume.pdf
+contact:
+  intro: If the work involves machine learning systems, research-heavy problem solving or production-minded software design, I am interested.
+  topics:
+    - Machine learning engineering roles
+    - Applied AI product work
+    - Research-to-production systems
+    - Technical writing and education

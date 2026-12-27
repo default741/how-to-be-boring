@@ -1,128 +1,92 @@
-import type { Metadata } from 'next';
-import { ArrowUpRight, BookOpen, Gamepad2, Play } from 'lucide-react';
+import { PageHeader } from '@/components/page-header';
+import { getHobbies } from '@/lib/content/load';
+import { pageMetadata } from '@/lib/site';
 
-import PageIntro from '@/components/site/PageIntro';
-import { bookShelves, channels, featuredGame, games } from '@/data/hobbies';
-import { absoluteUrl } from '@/lib/site';
+const lead = 'Reading, games and long videos are where I refill my curiosity before going back to technical work.';
+export const metadata = pageMetadata('Hobbies', lead, '/hobbies');
 
-export const metadata: Metadata = {
-    title: 'Hobbies',
-    description: 'Books, games, and channels that shape how I think when I am off the clock.',
-    alternates: {
-        canonical: absoluteUrl('/hobbies'),
-    },
+const hues = ['agents', 'learning', 'systems', 'quantum'] as const;
+const hue = (i: number) => `hue-${hues[i % hues.length]}`;
+
+const bolt = 'M27 6L12 27H23L20 42L36 20H25Z';
+const die = 'M24 4L41 14V34L24 44L7 34V14Z';
+/** One symbol per genre. A genre without its own gets the die. */
+const genres: Record<string, string> = {
+  Action: bolt,
+  RPG: `${die}M24 14L34 31H14Z`,
+  Horror: 'M4 24Q24 4 44 24Q24 44 4 24ZM24 17A7 7 0 1 0 24 31A7 7 0 1 0 24 17Z',
+  'Open world': 'M24 5A19 19 0 1 0 24 43A19 19 0 1 0 24 5ZM32 16L27 27L16 32L21 21Z',
+  Fighting: 'M6 12L18 24L6 36M42 12L30 24L42 36M24 14V34',
+  'Action RPG': `${die}M26 13L17 26H24L22 35L31 22H24Z`,
 };
 
-export default function HobbiesPage() {
-    return (
-        <section className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pb-24 pt-10 sm:px-6 lg:px-8 lg:pt-16">
-            <PageIntro
-                eyebrow="Hobbies"
-                title="The inputs I choose when I am not building software."
-                description="Reading, games, and long-form video are where I usually refill attention and curiosity before returning to technical work."
-            />
+/** A steady trace for each channel, like an oscilloscope. */
+const wave = (i: number) => {
+  const points = Array.from({ length: 81 }, (_, x) => {
+    const t = (x / 80) * Math.PI * 2;
+    return `${x * 2},${(45 + 15 * Math.sin(t * (1 + (i % 4))) + 11 * Math.sin(t * (2 + ((i * 3) % 7)) + i)).toFixed(1)}`;
+  });
+  return `M${points.join('L')}`;
+};
 
-            <div className="grid gap-6 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-                <section className="panel p-6 sm:p-8">
-                    <div className="flex items-center gap-3 text-foreground/78">
-                        <BookOpen className="h-5 w-5 text-primary" />
-                        <h2 className="text-2xl font-semibold">The Library</h2>
-                    </div>
-
-                    <div className="mt-6 grid gap-8">
-                        {bookShelves.map((shelf) => (
-                            <div key={shelf.title} className="space-y-4 border-t border-border/60 pt-6 first:border-t-0 first:pt-0">
-                                <p className="font-mono text-xs uppercase tracking-[0.24em] text-foreground/45">{shelf.title}</p>
-                                <div className="grid gap-3">
-                                    {shelf.books.map((book) => (
-                                        <div key={book.title} className="rounded-2xl border border-border/60 bg-background/45 p-4">
-                                            <div className="flex items-start justify-between gap-4">
-                                                <div>
-                                                    <h3 className="text-lg font-semibold text-foreground">{book.title}</h3>
-                                                    <p className="mt-1 text-sm italic text-foreground/56">by {book.author}</p>
-                                                </div>
-                                                <span className="rounded-md border border-border/60 bg-surface px-2.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-foreground/58">
-                                                    {book.tag}
-                                                </span>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </section>
-
-                <div className="grid gap-6">
-                    <section className="panel p-6 sm:p-8">
-                        <div className="flex items-center gap-3 text-foreground/78">
-                            <Gamepad2 className="h-5 w-5 text-accent" />
-                            <h2 className="text-2xl font-semibold">The Arcade</h2>
-                        </div>
-
-                        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            {games.map((game) => (
-                                <article key={game.name} className="rounded-2xl border border-border/60 bg-background/45 p-4">
-                                    <div className="flex items-start justify-between gap-4">
-                                        <div>
-                                            <h3 className="text-base font-semibold text-foreground">{game.name}</h3>
-                                            <p className="mt-1 text-xs font-mono uppercase tracking-[0.18em] text-foreground/56">{game.genre}</p>
-                                        </div>
-                                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/60 bg-surface font-mono text-sm font-semibold text-foreground/75">
-                                            {game.code}
-                                        </div>
-                                    </div>
-                                </article>
-                            ))}
-                        </div>
-
-                        <div className="mt-6 border-t border-border/60 pt-6">
-                            <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/45">Long-running favorite</p>
-                            <div className="mt-4 rounded-2xl border border-border/60 bg-surface px-5 py-5">
-                                <div className="flex flex-col gap-2">
-                                    <h3 className="text-lg font-semibold text-foreground">{featuredGame.name}</h3>
-                                    <p className="text-sm leading-7 text-foreground/64">
-                                        {featuredGame.label} and {featuredGame.achievement}. {featuredGame.clan}.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section className="panel p-6 sm:p-8">
-                        <div className="flex items-center gap-3 text-foreground/78">
-                            <Play className="h-5 w-5 text-secondary" />
-                            <h2 className="text-2xl font-semibold">The Watchlist</h2>
-                        </div>
-
-                        <div className="mt-6 grid gap-4 md:grid-cols-2">
-                            {channels.map((channel, index) => (
-                                <a
-                                    key={channel.name}
-                                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(channel.name)}`}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="rounded-2xl border border-border/60 bg-background/45 p-4 transition hover:border-primary/25 hover:bg-surface-elevated"
-                                >
-                                    <div className="flex items-start justify-between gap-3">
-                                        <div className="min-w-0">
-                                            <div className="flex items-center gap-3">
-                                                <span className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/35">
-                                                    {String(index + 1).padStart(2, '0')}
-                                                </span>
-                                                <span className={`h-2.5 w-2.5 rounded-full ${channel.accent}`} />
-                                            </div>
-                                            <h3 className="mt-3 text-base font-semibold text-foreground">{channel.name}</h3>
-                                            <p className="mt-2 text-sm leading-7 text-foreground/64">{channel.description}</p>
-                                        </div>
-                                        <ArrowUpRight className="h-4 w-4 shrink-0 text-foreground/40" />
-                                    </div>
-                                </a>
-                            ))}
-                        </div>
-                    </section>
-                </div>
+export default function Hobbies() {
+  const { books, featuredGame, games, channels } = getHobbies();
+  const kinds = [...new Set(games.map((g) => g.genre))];
+  return (
+    <>
+      <PageHeader title="Hobbies" lead={lead} />
+      <section className="wrap pb-[var(--section)]" aria-labelledby="books">
+        <h2 id="books" className="heading">On the shelf</h2>
+        <ul className="shelf">
+          {books.map((b, i) => (
+            <li key={b.title} className={`book ${hue(i)}`}>
+              <h3>{b.title}</h3>
+              <p>{b.author}</p>
+            </li>
+          ))}
+          <li className="plant" aria-hidden="true">
+            <svg viewBox="0 0 90 150">
+              <path className="leaf" d="M45 96Q8 78 14 34Q46 50 45 96ZM45 96Q82 72 80 22Q46 44 45 96ZM45 96Q30 50 47 6Q64 50 45 96Z" />
+              <path className="pot" d="M18 96H72L65 150H25Z" />
+            </svg>
+          </li>
+        </ul>
+      </section>
+      <section className="bg-warm-tint" aria-labelledby="games">
+        <div className="wrap section">
+          <h2 id="games" className="heading mb-7">In play</h2>
+          <div className="games">
+            <div className="main-game hue-agents" data-reveal>
+              <svg viewBox="0 0 200 130" aria-hidden="true">
+                <path className="line" d="M20 122V52H34V62H48V52H62V74H78V30H90V40H94V30H106V40H110V30H122V74H138V52H152V62H166V52H180V122Z" />
+                <path className="solid" d="M88 122V98A12 12 0 0 1 112 98V122Z" />
+                <path className="line" d="M100 30V5" />
+                <g className="sway"><path className="solid" d="M100 6L122 13L100 20Z" /></g>
+              </svg>
+              <div><h3 className="heading">{featuredGame.name}</h3><p className="mt-1">{featuredGame.note}</p></div>
             </div>
-        </section>
-    );
+            <ul className="cartridges">
+              {games.map((g) => (
+                <li key={g.name} className={`cartridge ${hue(kinds.indexOf(g.genre) + 1)}`} data-reveal>
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><path className="line" d={genres[g.genre] ?? die} /></svg>
+                  <h3>{g.name}</h3><p>{g.genre}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section className="wrap section" aria-labelledby="channels">
+        <h2 id="channels" className="heading mb-7">On the screen</h2>
+        <ul className="screens">
+          {channels.map((c, i) => (
+            <li key={c.name} className={`screen ${hue(i)}`} data-reveal>
+              <svg viewBox="0 0 160 90" aria-hidden="true"><path className="line" d={wave(i)} /></svg>
+              <h3>{c.name}</h3><p>{c.note}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
 }

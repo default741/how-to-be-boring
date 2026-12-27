@@ -1,0 +1,53 @@
+---
+title: "Draft: every formatting feature in one post"
+description: A sample post that shows headings, code, tables, quotes and lists. It never appears in production.
+date: 2026-12-27
+tags: [quantum, meta]
+draft: true
+---
+
+This draft shows what a post can contain. Copy it to start a new one, then remove `draft: true` when the post is ready.
+
+## Text
+
+You can write **bold**, *italic*, ~~removed~~ and `inline code`, and link to [another page](/projects) or [another site](https://www.python.org/).
+
+> A quote stands apart from the text around it.
+
+## Code
+
+Code is highlighted when the site is built, so readers download no highlighting script.
+
+```python title="bell.py"
+from qiskit import QuantumCircuit
+
+# Put two qubits into a Bell state
+circuit = QuantumCircuit(2, 2)
+circuit.h(0)
+circuit.cx(0, 1)
+circuit.measure([0, 1], [0, 1])
+print(circuit.draw())
+```
+
+## Lists
+
+1. Write the post in `content/posts`.
+2. Run `npm run dev` to read it.
+3. Remove `draft: true` and commit.
+
+- [x] Task lists work
+- [ ] So do unfinished tasks
+
+## Tables
+
+| Gate | Qubits | What it does |
+| :--- | ---: | :--- |
+| H | 1 | Creates an equal superposition |
+| X | 1 | Flips the state |
+| CX | 2 | Flips the target when the control is 1 |
+
+### A smaller heading
+
+Footnotes work too.[^1]
+
+[^1]: This is the footnote.

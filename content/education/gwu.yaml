@@ -1,0 +1,12 @@
+degree: Master of Science in Computer Science
+institution: The George Washington University
+place: Washington, DC
+start: 2023-08
+end: 2025-05
+summary: Focused on machine learning and quantum computing. Guest lecturer for Introduction to Quantum Computing.
+gpa: 3.84 / 4.00
+focus: Machine learning and quantum computing
+coursework: [Advanced Machine Learning, Deep Learning, Quantum Algorithms, Artificial Intelligence]
+circuit:
+  label: MS, GWU
+  wires: [learning]

@@ -1,0 +1,11 @@
+# Fill this in and set draft to false. Leave out "end" for a role you still hold.
+draft: true
+title: TODO
+company: TODO
+start: 2026-07
+summary: TODO
+highlights: [TODO]
+skills: []
+circuit:
+  label: TODO
+  wires: [agents, systems]

@@ -1,92 +1,48 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { MDXRemote } from 'next-mdx-remote/rsc';
-import remarkGfm from 'remark-gfm';
-import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { TagList } from '@/components/writing';
+import { getPosts, readingTime } from '@/lib/content/load';
+import { formatDay } from '@/lib/format';
+import { pageMetadata } from '@/lib/site';
 
-import { absoluteUrl } from '@/lib/site';
-import { getAllPostSlugs, getPostData } from '@/lib/blog';
+type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
 
-export async function generateStaticParams() {
-    return getAllPostSlugs().map((slug) => ({ slug }));
+/**
+ * A static export refuses a dynamic route with no pages, which is the case until the first
+ * post is published. The build deletes the page made from this placeholder.
+ */
+const placeholder = 'no-posts-yet';
+export function generateStaticParams() {
+  const posts = getPosts();
+  return posts.length ? posts.map(({ slug }) => ({ slug })) : [{ slug: placeholder }];
 }
 
-export async function generateMetadata({
-    params,
-}: {
-    params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-    const { slug } = await params;
-
-    try {
-        const post = getPostData(slug);
-
-        return {
-            title: post.title,
-            description: post.description,
-            alternates: {
-                canonical: absoluteUrl(`/blog/${slug}`),
-            },
-        };
-    } catch {
-        return { title: 'Post not found' };
-    }
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const post = getPosts().find((p) => p.slug === slug);
+  return post ? pageMetadata(post.title, post.description, `/blog/${slug}`) : {};
 }
 
-export default async function BlogPostPage({
-    params,
-}: {
-    params: Promise<{ slug: string }>;
-}) {
-    const { slug } = await params;
-
-    let post;
-
-    try {
-        post = getPostData(slug);
-    } catch {
-        notFound();
-    }
-
-    return (
-        <div className="mx-auto w-full max-w-4xl px-4 pb-24 pt-10 sm:px-6 lg:px-8 lg:pt-16">
-            <Link
-                href="/blog"
-                className="mb-8 inline-flex items-center gap-2 text-sm text-foreground/58 transition hover:text-foreground"
-            >
-                <ArrowLeft className="h-4 w-4" />
-                All posts
-            </Link>
-
-            <article className="space-y-10">
-                <header className="space-y-6 border-b border-border/70 pb-10">
-                    <div className="flex flex-wrap gap-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground/45">
-                        <span className="flex items-center gap-2">
-                            <Calendar className="h-3.5 w-3.5" />
-                            {post.date}
-                        </span>
-                        <span className="flex items-center gap-2">
-                            <Clock className="h-3.5 w-3.5" />
-                            {post.readingTime}
-                        </span>
-                    </div>
-
-                    <h1 className="text-balance text-4xl font-semibold leading-tight sm:text-5xl">
-                        {post.title}
-                    </h1>
-
-                    {post.description ? (
-                        <p className="max-w-3xl text-lg leading-8 text-foreground/68">{post.description}</p>
-                    ) : null}
-                </header>
-
-                <div className="panel px-6 py-8 sm:px-10 sm:py-10">
-                    <div className="prose prose-neutral max-w-none dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-p:leading-8 prose-p:text-foreground/80 prose-li:text-foreground/78 prose-strong:text-foreground prose-a:text-primary prose-code:text-primary prose-pre:rounded-2xl prose-pre:border prose-pre:border-border/60 prose-pre:bg-surface-elevated prose-hr:border-border/60">
-                        <MDXRemote source={post.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
-                    </div>
-                </div>
-            </article>
-        </div>
-    );
+export default async function PostPage({ params }: Props) {
+  const { slug } = await params;
+  if (slug === placeholder) return null;
+  const post = getPosts().find((p) => p.slug === slug);
+  if (!post) notFound();
+  const { default: Body } = await import(`@content/posts/${slug}.mdx`);
+  return (
+    <article className="wrap pt-6 pb-[var(--section)]">
+      <Link href="/blog" className="inline-flex min-h-11 items-center font-semibold">All writing</Link>
+      <h1 className="title mt-3">{post.title}</h1>
+      <p className="lead mt-7">{post.description}</p>
+      <div className="split mt-12">
+        <aside aria-label="Post details" className="space-y-5">
+          <p><time dateTime={post.date}>{formatDay(post.date)}</time><br /><span className="text-muted">{readingTime(post.body)} min read</span></p>
+          {post.updated && <p className="text-base">Updated <time dateTime={post.updated}>{formatDay(post.updated)}</time></p>}
+          <TagList label="Tags" tags={post.tags} />
+        </aside>
+        <div className="prose"><Body /></div>
+      </div>
+    </article>
+  );
 }

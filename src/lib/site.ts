@@ -1,30 +1,18 @@
-export const siteConfig = {
-    name: 'Abde Manaaf Ghadiali',
-    title: 'Abde Manaaf Ghadiali | ML Engineer',
-    description: 'Machine Learning engineer and quantum computing researcher building production systems with research discipline.',
-    siteUrl: 'https://default741.github.io',
-    basePath: '/how-to-be-boring',
-    socialImage: '/images/pic.jpg',
-    location: 'Arlington, VA',
-    email: 'abdemanaaf.ghadiali.1998@gmail.com',
-    twitter: '@default741',
-    links: {
-        github: 'https://github.com/default741',
-        linkedin: 'https://www.linkedin.com/in/abde-manaaf-ghadiali/',
-        medium: 'https://medium.com/@abdemanaaf.ghadiali.1998/',
-    },
-} as const;
+import type { Metadata } from 'next';
+import { site } from '@/lib/content/load';
 
-export function withBasePath(path: string) {
-    if (/^https?:\/\//.test(path)) {
-        return path;
-    }
+/** Add the base path to a file in public/. next/link adds it to page links by itself. */
+export const assetPath = (file: string) => site.basePath + encodeURI(file);
+export const absoluteUrl = (page = '/') => site.siteUrl + site.basePath + (page === '/' ? '/' : page);
 
-    const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-    return `${siteConfig.basePath}${normalizedPath}`;
-}
-
-export function absoluteUrl(path = '/') {
-    const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-    return `${siteConfig.siteUrl}${withBasePath(normalizedPath)}`;
+export function pageMetadata(title: string | null, description: string, page: string): Metadata {
+  const full = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
+  const image = { url: absoluteUrl('/social.png'), width: 1200, height: 630, alt: `${site.name}, ${site.role}` };
+  return {
+    title: full,
+    description,
+    alternates: { canonical: absoluteUrl(page), types: { 'application/rss+xml': absoluteUrl('/blog/rss.xml') } },
+    openGraph: { type: 'website', siteName: site.name, title: full, description, url: absoluteUrl(page), images: [image] },
+    twitter: { card: 'summary_large_image', title: full, description, images: [image] },
+  };
 }

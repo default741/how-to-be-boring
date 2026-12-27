@@ -1,0 +1,5 @@
+# Old addresses that must keep working. "to" may be a page on this site only.
+- from: /skills
+  to: /awards#skills
+- from: /blog/hello-world
+  to: /blog

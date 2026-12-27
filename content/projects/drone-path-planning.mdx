@@ -1,0 +1,23 @@
+---
+title: Drone Path Planning
+summary: Replans in real time around obstacles it cannot fully predict.
+order: 5
+visual: drone
+category: Robotics
+stack: [Python, Dynamic A*, Particle filters, NumPy, Matplotlib]
+repo: https://github.com/default741/drone-path-planning
+---
+
+## The problem
+
+A planner such as A* assumes the map stands still. A drone shares its space with birds and other drones, and its sensors are not certain where they are.
+
+## The approach
+
+- Wrote Dynamic A* (D*) from scratch, so the drone repairs its route when the map changes instead of starting again.
+- Tracked each moving obstacle with a particle filter: a cloud of weighted guesses about where it is and where it is heading.
+- Added a policy that weighs the risk of an uncertain area against the length of the detour.
+
+## The result
+
+A simulator that shows the drone’s decisions as they happen. Over 100 automated runs in highly random environments, it found the optimal path 59% of the time.

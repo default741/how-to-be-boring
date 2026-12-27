@@ -1,0 +1,15 @@
+title: Founder and CTO
+company: Zyncora Inc.
+place: Arlington, VA
+start: 2026-04
+end: 2026-06
+summary: Built a multi-agent job application platform that coordinates nine specialised agents.
+highlights:
+  - Built the platform in Python and FastAPI, with nine agents for analysis, generation, fact-checking and outreach.
+  - Added Redis-backed progress streaming, LaTeX document generation and checks that compare generated text with the user’s real profile.
+  - Hardened it with Argon2, rotating tokens, prompt-injection defences and an OWASP-aligned security test suite.
+skills: [Python, FastAPI, Redis, Docker, Multi-agent systems, Application security]
+circuit:
+  label: Zyncora
+  wires: [agents, systems]
+  featured: true

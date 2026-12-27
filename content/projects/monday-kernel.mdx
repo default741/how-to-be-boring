@@ -1,0 +1,28 @@
+---
+title: Monday Kernel
+summary: A local-first personal OS that answers from your own notes, activity and voice.
+order: 1
+featured: true
+visual: kernel
+category: Systems
+stack: [Rust, Python, C#, Neo4j, ChromaDB, Whisper, Docker]
+repo: https://github.com/default741/monday-kernel
+---
+
+## The problem
+
+General AI assistants know nothing about what you were doing an hour ago. Monday Kernel gives a model that context without sending your notes, activity or voice to somebody else’s cloud.
+
+## The approach
+
+Three services each do the job their language is best at:
+
+- **Rust** runs the orchestrator, built on Tokio and Axum. It holds shared state and routes requests between the other parts.
+- **Python** handles retrieval and speech. Whisper transcribes audio on the machine itself.
+- **C#** watches Windows for application focus changes, so each note is tagged with what you were working on. It also provides a search window opened by a global hotkey.
+
+Retrieval is a hybrid. Neo4j stores how notes, projects and times relate to each other, while ChromaDB finds text with a similar meaning. Using both means an answer can follow a relationship as well as match a phrase.
+
+## The result
+
+A working local system, started with Docker Compose, whose services talk only over a local gateway. You can ask about your own history and get an answer drawn from your own material.

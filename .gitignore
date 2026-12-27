@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private source material: never commit or publish
+/docs/
+
+# test output
+/test-results/
+/playwright-report/
+/reports/
