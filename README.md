@@ -37,6 +37,7 @@ The chapters on the home page are in `content/story.yaml`. Each one lists the ci
 - **File names** use lower case words joined by hyphens. For projects and posts, the name is the address.
 - **Your current job** starts in `content/experience/current-role.yaml`. Fill it in and set `draft: false`. Leave out `end` for a job you still hold.
 - **The circuit** on the home page is drawn from the `circuit` part of jobs and degrees: which wires a gate sits on, how wide it is, and whether it shares a column with the one before (`parallel`).
+- **Project links** are optional: `repo` for the code, `paper` for a whitepaper and `demo` for a live demo.
 - **Project art** is chosen with `visual`. Leave it out and the site draws a small circuit from the project's address.
 - **Images** go in `public/images`. Shrink them first, to about 1,200 pixels wide.
 - **`todo`** can be added to any file. `npm run check:content` lists these notes, and they are never shown on the site.

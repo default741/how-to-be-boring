@@ -39,6 +39,7 @@ export default async function ProjectPage({ params }: Props) {
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tools used">{project.stack.map((s) => <li key={s} className="chip">{s}</li>)}</ul>
           <div className="mt-7 flex flex-wrap gap-3">
             {project.repo && <SmartLink className="btn btn-accent" href={project.repo}>View the code</SmartLink>}
+            {project.paper && <SmartLink className="btn" href={project.paper}>Read the whitepaper</SmartLink>}
             {project.demo && <SmartLink className="btn" href={project.demo}>Open the demo</SmartLink>}
           </div>
         </aside>

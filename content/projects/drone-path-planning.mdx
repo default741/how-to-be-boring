@@ -1,23 +1,31 @@
 ---
 title: Drone Path Planning
-summary: Replans in real time around obstacles it cannot fully predict.
+summary: A simulated drone finds its way around houses, trees and moving birds, tested over thousands of random maps.
 order: 5
 visual: drone
-category: Robotics
-stack: [Python, Dynamic A*, Particle filters, NumPy, Matplotlib]
+category: Robotics simulation
+stack: [Python, A* search, NumPy, Matplotlib, pytest]
 repo: https://github.com/default741/drone-path-planning
+paper: https://github.com/default741/drone-path-planning/blob/main/docs/whitepaper.pdf
 ---
 
 ## The problem
 
-A planner such as A* assumes the map stands still. A drone shares its space with birds and other drones, and its sensors are not certain where they are.
+Grid search assumes that the map stands still. A drone shares its space with birds, which do not. This project asks how far a simple search gets in a moving world, and whether a cheap sampling check helps the drone avoid what moves.
+
+It began in 2024 as a two-person course project at The George Washington University. The version here has since been audited, corrected and tested.
 
 ## The approach
 
-- Wrote Dynamic A* (D*) from scratch, so the drone repairs its route when the map changes instead of starting again.
-- Tracked each moving obstacle with a particle filter: a cloud of weighted guesses about where it is and where it is heading.
-- Added a policy that weighs the risk of an uncertain area against the length of the detour.
+- A* search plans a route over eight directions plus hovering, while every bird takes a random step after each cell the search expands.
+- An obstacle check scatters up to 100 particles around the drone and rejects a move when more than half of them land on something.
+- The original rules are kept next to a corrected set that fixes six bugs, and each version runs over the same 1,000 seeded maps.
+- A breadth-first search gives the shortest possible route around the houses and trees to compare against.
 
 ## The result
 
-A simulator that shows the drone’s decisions as they happen. Over 100 automated runs in highly random environments, it found the optimal path 59% of the time.
+- **The test was the problem, more than the planner.** The original rules found a path on 58.4% of maps. In 337 of the 416 failures, the goal was on an obstacle or in a row or column the drone could not enter.
+- **The corrected rules find a path on 99.4% of maps.** Most of that gain comes from better-formed maps, not a smarter search.
+- **The obstacle check does not help.** Over 5,000 more maps, 13.0% of paths met a bird under the original rules, with the check on or off. The whitepaper explains why, and what a better design needs.
+
+Everything runs in simulation. It has not been tried on a real drone.

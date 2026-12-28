@@ -56,7 +56,7 @@ export const educationSchema = z.strictObject({
   circuit: circuit.optional(),
 }).refine(validPeriod, periodError);
 
-export const visuals = ['kernel', 'news', 'text', 'audio', 'drone', 'quantum', 'auto'] as const;
+export const visuals = ['kernel', 'news', 'text', 'audio', 'drone', 'languages', 'quantum', 'auto'] as const;
 export type Visual = (typeof visuals)[number];
 
 export const projectSchema = z.strictObject({
@@ -65,7 +65,7 @@ export const projectSchema = z.strictObject({
   featured: z.boolean().default(false),
   visual: z.enum(visuals).default('auto'),
   category: text, stack: z.array(text).min(1),
-  repo: https.optional(), demo: https.optional(),
+  repo: https.optional(), paper: https.optional(), demo: https.optional(),
 });
 
 export const postSchema = z.strictObject({

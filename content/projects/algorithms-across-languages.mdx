@@ -1,0 +1,32 @@
+---
+title: Algorithms Across Languages
+summary: One algorithm, ten programming languages, identical answers, and a speed gap of more than 100 times.
+order: 6
+visual: languages
+category: Benchmark study
+stack: [Python, C, C++, Java, Zig, V, Nim, Crystal, Odin, Ruby]
+repo: https://github.com/default741/algorithms-across-languages
+paper: https://github.com/default741/algorithms-across-languages/blob/main/studies/linear-regression/docs/whitepaper.pdf
+---
+
+## The problem
+
+Comparisons of programming languages are easy to get wrong. Programs that look alike may do different work, or call a library written in another language. The first study here asks a narrow question and tries to answer it fairly: how does linear regression, written from scratch, fare in ten languages?
+
+It grew out of a 2023 team project at The George Washington University, a linear regression library in V.
+
+## The approach
+
+- One written specification fixes every step, down to the order of each addition. Only standard libraries are allowed.
+- Nothing is timed until its model matches the reference result.
+- Programs run in random order on one processor core, and the tables report medians over repeated starts.
+- Every sample is kept, and the tables and figures are generated from them.
+
+## The result
+
+- **All ten programs give the same model,** equal in every bit.
+- **Java, C and Odin train fastest,** within 7% of each other on 98,000 rows. Python takes 70 times as long as C, and Ruby 122 times.
+- **V was nine times slower than C,** although both use the same C compiler. Its safe array access hides the loop from the optimiser, and one documented attribute removes most of the gap.
+- **On the original 98 rows it hardly matters.** Every language finishes within a tenth of a second.
+
+These numbers hold for one program on one laptop. The whitepaper covers the method and its limits.
