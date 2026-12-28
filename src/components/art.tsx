@@ -7,6 +7,9 @@ const edges = [[0, 0], [0, 1], [0, 2], [1, 1], [1, 2], [1, 3], [2, 2], [2, 3]] a
 const words = [[60, 50, 150], [220, 50, 120, 1], [60, 100, 90], [162, 100, 178], [60, 150, 230, 1], [60, 200, 60], [132, 200, 120], [264, 200, 76], [60, 250, 200, 1], [272, 250, 68]] as const;
 const levels = [40, 86, 150, 210, 120, 180, 240, 170, 96, 200, 140, 70, 110, 50];
 
+/** Training times of the ten languages, fastest first, on a log scale. */
+const times = [60, 61, 63, 68, 69, 77, 85, 171, 273, 300] as const;
+
 /** A small circuit drawn from the project's address, so a new project needs no artwork. */
 function Generated({ seed }: { seed: string }) {
   let n = [...seed].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
@@ -54,6 +57,12 @@ const drawings: Record<Exclude<Visual, 'auto'>, React.ReactNode> = {
       <circle className="fa" cx="150" cy="200" r="34" /><circle className="fa" cx="250" cy="100" r="34" />
       <path className="sc" d="M50 250V150L100 100L250 200L300 150L350 50" fill="none" strokeWidth="10" strokeLinejoin="round" strokeLinecap="round" />
       <circle className="fc" cx="350" cy="50" r="17" />
+    </>
+  ),
+  languages: (
+    <>
+      {times.map((w, i) => <rect key={i} className={i === 7 ? 'fc' : 'fa'} x="66" y={30 + i * 25} width={w} height="15" rx="4" />)}
+      <path className="sb" d="M48 22V278" strokeWidth="5" strokeLinecap="round" />
     </>
   ),
   quantum: (

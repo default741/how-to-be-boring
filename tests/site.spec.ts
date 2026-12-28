@@ -47,6 +47,15 @@ test('project cards lead to a project and on to the next', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('News Recommender');
 });
 
+test('projects with a whitepaper link to it and to their own code', async ({ page }) => {
+  for (const [slug, paper] of [['drone-path-planning', 'docs/whitepaper.pdf'], ['algorithms-across-languages', 'studies/linear-regression/docs/whitepaper.pdf']]) {
+    await page.goto(`${root}/projects/${slug}`);
+    const repo = `https://github.com/default741/${slug}`;
+    await expect(page.getByRole('link', { name: 'View the code' })).toHaveAttribute('href', repo);
+    await expect(page.getByRole('link', { name: 'Read the whitepaper' })).toHaveAttribute('href', `${repo}/blob/main/${paper}`);
+  }
+});
+
 test('circuit works with a pointer and with the keyboard', async ({ page }) => {
   await page.goto(`${root}/`);
   await expect(page.getByRole('heading', { name: 'Founder and CTO, Zyncora Inc.' })).toBeVisible();
