@@ -40,6 +40,7 @@ The chapters on the home page are in `content/story.yaml`. Each one lists the ci
 - **Project links** are optional: `repo` for the code, `paper` for a whitepaper and `demo` for a live demo.
 - **Project art** is chosen with `visual`. Leave it out and the site draws a small circuit from the project's address.
 - **Images** go in `public/images`. Shrink them first, to about 1,200 pixels wide.
+- **Images in a post** use `<Figure>`, with the size of the picture. `spotify-streams-course.mdx` has an example.
 - **`todo`** can be added to any file. `npm run check:content` lists these notes, and they are never shown on the site.
 
 ### Publish a post
@@ -75,7 +76,7 @@ npm run build && npm test          # Chromium, Firefox and WebKit
 npm run lighthouse                 # writes reports/lighthouse.md
 ```
 
-`npm run build:drafts` builds with drafts, so the tests can cover a blog post before one is published. (On Windows, use Git Bash for this one.) If you edit `src/lib/mdx/rehype-code.mjs`, delete `.next` before building.
+`npm run build:drafts` builds with drafts, so the tests can cover the formatting guide, which stays a draft. (On Windows, use Git Bash for this one.) If you edit `src/lib/mdx/rehype-code.mjs`, delete `.next` before building.
 
 ## Deploy
 

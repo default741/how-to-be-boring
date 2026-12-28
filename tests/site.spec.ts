@@ -235,7 +235,7 @@ test('drafts stay out of production', async ({ request }) => {
 });
 
 test('a post shows highlighted code, tags and reading time', async ({ page }) => {
-  test.skip(!hasDrafts, 'Run after `npm run build:drafts`, because no post is published yet');
+  test.skip(!hasDrafts, 'Run after `npm run build:drafts`, because the formatting guide is a draft');
   await page.goto(`${root}/blog/formatting-guide`);
   await expect(page.locator('.tok-keyword').first()).toHaveText('from');
   await expect(page.getByText('1 min read')).toBeVisible();
@@ -243,4 +243,21 @@ test('a post shows highlighted code, tags and reading time', async ({ page }) =>
   await page.getByRole('link', { name: 'quantum' }).click();
   await expect(page.locator('h1')).toHaveText('Writing about quantum');
   await expect(page.getByRole('link', { name: /every formatting feature/ })).toBeVisible();
+});
+
+test('the course post leads to the course and shows its chart', async ({ page }) => {
+  await page.goto(`${root}/blog`);
+  await page.getByRole('link', { name: /^What explains a song’s streams/ }).click();
+  await expect(page.getByRole('link', { name: 'Start the course on GitHub' }))
+    .toHaveAttribute('href', 'https://github.com/default741/spotify-data-analysis/blob/main/course/README.md');
+  const chart = page.getByRole('img', { name: /^Bar chart/ });
+  await chart.scrollIntoViewIfNeeded();
+  await expect.poll(() => chart.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+});
+
+test('every certificate with a file opens it', async ({ page, request }) => {
+  await page.goto(`${root}/awards`);
+  await expect(page.locator('.cert a', { hasText: 'AI Engineer Core Track' })).toBeVisible();
+  await expect(page.locator('.cert a', { hasText: 'Claude 101' })).toBeVisible();
+  for (const link of await page.locator('.cert a').all()) expect((await request.get((await link.getAttribute('href'))!)).ok()).toBe(true);
 });

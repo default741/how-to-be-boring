@@ -242,6 +242,9 @@
   .prose th { border-color: var(--text); text-align: left; }
   .prose .align-right { text-align: right; }
   .prose .align-center { text-align: center; }
+  .prose figure { margin-block: 1.8em; }
+  .prose figure img { width: 100%; height: auto; padding: 14px; background: #fff; border-radius: 10px; }
+  .prose figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); }
   .prose .footnotes { border-top: 1px solid var(--line); padding-top: 1em; font-size: 16px; }
   .tok-comment { color: var(--muted); font-style: italic; }
   .tok-string, .tok-string-expression { color: var(--tok-string); }
