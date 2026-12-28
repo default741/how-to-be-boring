@@ -1,0 +1,55 @@
+---
+title: "What explains a song’s streams? A free data science course"
+description: Eight lessons that follow one real project, from a messy file of Spotify hits to a tested model.
+date: 2026-12-28
+tags: [data-science, machine-learning]
+---
+
+In March 2024 I predicted Spotify stream counts for a machine learning class at The George Washington University. I have since corrected that project, rebuilt it from the raw data up, and turned it into a short course that anyone can take for free.
+
+**[Start the course on GitHub](https://github.com/default741/spotify-data-analysis/blob/main/course/README.md)**
+
+You need basic Python: variables, functions, loops and imports. You don’t need any data science experience.
+
+## What you will do
+
+You predict how many streams a popular song has, using its playlists, chart positions, release date and sound. Each lesson answers one question, and all but the first come with a notebook to run.
+
+1. [Data gathering](https://github.com/default741/spotify-data-analysis/blob/main/course/lessons/01-data-gathering.md): where does the data come from, and can we trust it?
+2. [Cleaning](https://github.com/default741/spotify-data-analysis/blob/main/course/lessons/02-cleaning.md): what is broken, and how do we repair it?
+3. [Exploring](https://github.com/default741/spotify-data-analysis/blob/main/course/lessons/03-eda.md): what patterns are in the data?
+4. [Feature engineering](https://github.com/default741/spotify-data-analysis/blob/main/course/lessons/04-feature-engineering.md): which new columns add information?
+5. [Preprocessing](https://github.com/default741/spotify-data-analysis/blob/main/course/lessons/05-preprocessing.md): how do we prepare data without cheating?
+6. [Baselines and cross-validation](https://github.com/default741/spotify-data-analysis/blob/main/course/lessons/06-baselines.md): which models work, and how sure are we?
+7. [Tuning](https://github.com/default741/spotify-data-analysis/blob/main/course/lessons/07-tuning.md): can better settings improve them?
+8. [Results](https://github.com/default741/spotify-data-analysis/blob/main/course/lessons/08-results.md): how good is the final model really?
+
+## What the data says
+
+The final model was tested once, on 206 songs by lead artists it had not learned from. Its average error is 151 million streams, 24% lower than my 2024 model.
+
+<Figure
+  src="/images/posts/spotify-feature-importance.png"
+  alt="Bar chart of how much the test error grows when each group of features is shuffled. Playlists 0.30, charts 0.09, song age and release 0.09, artists 0.00, and audio, key and mode 0.00."
+  width={1260}
+  height={522}
+>
+  The more the error grows when a group is shuffled, the more the model relies on it.
+</Figure>
+
+- **Playlists matter most.** Shuffling them hurts the model more than three times as much as shuffling any other group.
+- **Sound explains almost nothing.** With audio features alone, a model does no better than a constant guess.
+
+This is not a hit predictor. Every song in the data was already popular, and playlist counts and streams appear to come from the same period. The model describes popularity that already exists.
+
+## One lesson worth stealing
+
+The class project scored well on a single validation split, and that score turned out to be lucky. Lesson 6 checks one model on 100 different splits of the same songs and shows how far one split can mislead you. Averaging five folds makes the estimate much steadier.
+
+## Go further
+
+- [Read the whitepaper](https://github.com/default741/spotify-data-analysis/blob/main/whitepaper.pdf) for the full study.
+- [See the code](https://github.com/default741/spotify-data-analysis), which rebuilds every result.
+- [Check the data and licensing notes](https://github.com/default741/spotify-data-analysis/blob/main/docs/reports/01-data-and-licensing.md) before you reuse the dataset.
+
+This is an independent project, not affiliated with Spotify.

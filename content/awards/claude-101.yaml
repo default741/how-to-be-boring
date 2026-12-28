@@ -1,0 +1,6 @@
+kind: certificate
+title: Claude 101
+issuer: Claude Academy
+date: 2026-12
+file: "/images/awards/claude-101.pdf"
+order: 2
